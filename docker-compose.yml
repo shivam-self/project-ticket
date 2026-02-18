@@ -17,13 +17,14 @@ services:
 
   backend:
     build: ./backend
+    env_file:
+      - ./backend/.env
     environment:
       DB_NAME: tickets_db
       DB_USER: postgres
       DB_PASSWORD: postgres
       DB_HOST: db
       DB_PORT: 5432
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       DEBUG: "True"
     ports:
       - "8000:8000"
